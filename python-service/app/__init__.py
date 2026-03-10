@@ -1,0 +1,1 @@
+# FastAPI briefing report service

@@ -1,0 +1,6 @@
+# Dependencies and build output only – do not ignore source
+node_modules/
+dist/
+coverage/
+*.log
+npm-debug.log*

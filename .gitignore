@@ -1,0 +1,25 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.coverage
+htmlcov/
+*.env
+.env
+.env.local
+
+# Node / TypeScript (root-level; ts-service has its own .gitignore)
+node_modules/
+coverage/
+*.log
+npm-debug.log*
+
+# Secrets (do not commit)
+*.pem
+.env.*.local

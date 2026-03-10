@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ report_title | e }}</title>
+  <style>
+    :root { --ink: #1a1a1a; --muted: #555; --border: #ddd; --bg: #fafafa; }
+    body { font-family: Georgia, serif; color: var(--ink); background: var(--bg); margin: 0; padding: 2rem; line-height: 1.5; }
+    .container { max-width: 720px; margin: 0 auto; }
+    h1 { font-size: 1.5rem; border-bottom: 2px solid var(--ink); padding-bottom: 0.5rem; margin-top: 0; }
+    h2 { font-size: 1.1rem; margin-top: 1.5rem; margin-bottom: 0.5rem; color: var(--muted); }
+    .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+    section { margin-bottom: 1.25rem; }
+    ul { margin: 0.25rem 0; padding-left: 1.25rem; }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.75rem; }
+    .metric { padding: 0.5rem; border: 1px solid var(--border); border-radius: 4px; background: #fff; }
+    .metric strong { display: block; font-size: 0.85rem; color: var(--muted); }
+    .metric span { font-size: 1rem; }
+    footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>{{ report_title | e }}</h1>
+    <div class="meta">
+      {% if analyst_name %}<span>Analyst: {{ analyst_name | e }}</span>{% endif %}
+      {% if sector %}<span> · Sector: {{ sector | e }}</span>{% endif %}
+    </div>
+
+    <section>
+      <h2>Company</h2>
+      <p>{{ company_name | e }} ({{ ticker | e }})</p>
+    </section>
+
+    <section>
+      <h2>Executive Summary</h2>
+      <p>{{ summary | e }}</p>
+    </section>
+
+    <section>
+      <h2>Key Points</h2>
+      <ul>
+        {% for point in key_points %}
+        <li>{{ point | e }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section>
+      <h2>Risks</h2>
+      <ul>
+        {% for risk in risks %}
+        <li>{{ risk | e }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section>
+      <h2>Recommendation</h2>
+      <p>{{ recommendation | e }}</p>
+    </section>
+
+    {% if metrics %}
+    <section>
+      <h2>Metrics</h2>
+      <div class="metrics">
+        {% for m in metrics %}
+        <div class="metric">
+          <strong>{{ m.name | e }}</strong>
+          <span>{{ m.value | e }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    <footer>
+      Generated: {{ generated_at | e }}
+    </footer>
+  </div>
+</body>
+</html>
